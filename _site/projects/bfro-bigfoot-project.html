@@ -79,13 +79,13 @@
 
 <h2 id="plot-1-top-20-us-states-by-number-of-bigfoot-reports">Plot 1: Top 20 US States by Number of Bigfoot Reports</h2>
 
-<vegachart schema-url="/assets/json/bfro_states.json" style="width: 100%"></vegachart>
+<div id="chart1" style="width: 100%; min-height: 500px;"></div>
 
 <p>This horizontal bar chart shows the twenty US states with the most BFRO reports filed. I used a <strong>nominal (N)</strong> encoding on the state axis (states are discrete categories with no inherent order) and a <strong>quantitative (Q)</strong> encoding on the horizontal axis for the report count. I sorted bars descending by count so the most-reported states sit at the top of the chart, which is easier to scan than alphabetical order. For color, I used a sequential green scheme tied to the same count field. Green feels natural for a “woodland cryptid” dataset and the sequential scale double-encodes the quantity — darker green bars draw the eye to the states with the most reports (Washington, California, Florida). On the analysis side, I grouped the dataset by <code class="language-plaintext highlighter-rouge">state</code> in pandas, counted each group, sorted descending, and took the top 20, which keeps the chart readable rather than cramming all 49 states in.</p>
 
 <h2 id="plot-2-reports-over-time-by-bfro-classification">Plot 2: Reports Over Time by BFRO Classification</h2>
 
-<vegachart schema-url="/assets/json/bfro_timeline.json" style="width: 100%"></vegachart>
+<div id="chart2" style="width: 100%; min-height: 450px;"></div>
 
 <p>The BFRO classifies each report as <strong>Class A</strong> (clear visual sighting), <strong>Class B</strong> (sounds, tracks, or other indirect evidence), or <strong>Class C</strong> (secondhand, e.g. a story from someone else). This line chart shows the yearly count of reports for each class from 1960 to 2018. On the x-axis, year is encoded as an <strong>ordinal (O)</strong> type so each year is its own tick — the data is discrete yearly counts, not a continuous time series. The y-axis is <strong>quantitative (Q)</strong> for the report count, and class is encoded with the categorical <code class="language-plaintext highlighter-rouge">category10</code> color scheme because the three classes are unordered categories; <code class="language-plaintext highlighter-rouge">category10</code> gives three clearly distinct hues without implying a ranking.</p>
 
@@ -95,6 +95,14 @@
 <a href="https://github.com/UIUC-iSchool-DataViz/is445_data/blob/main/bfro_reports_fall2022.csv" class="btn btn-outline-primary" target="_blank">The Data</a>
 <a href="https://github.com/tsomoyeh/tsomoyeh.github.io/blob/main/python_notebooks/Workbook.ipynb" class="btn btn-outline-primary" target="_blank">The Analysis</a>
 </p>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    vegaEmbed('#chart1', '/assets/json/bfro_states.json').catch(console.error);
+    vegaEmbed('#chart2', '/assets/json/bfro_timeline.json').catch(console.error);
+  });
+</script>
+
 
 </div>
   </main>
@@ -147,8 +155,6 @@
     <script src='/assets/js/https://cdn.jsdelivr.net/npm/vega-lite@5.js' type="text/javascript"></script>
   
     <script src='/assets/js/https://cdn.jsdelivr.net/npm/vega-embed@6.js' type="text/javascript"></script>
-  
-    <script src='/assets/js//assets/js/justcharts.js.js' type="text/javascript"></script>
   
 
 
