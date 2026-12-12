@@ -73,42 +73,35 @@
 
 </nav>
     <div class="col-lg-10 mx-auto mt-5 markdown-body">
-  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-
-<h1 id="bfro-bigfoot-sightings-in-the-us">BFRO Bigfoot Sightings in the US</h1>
+  <h1 id="bfro-bigfoot-sightings-in-the-us">BFRO Bigfoot Sightings in the US</h1>
 
 <p>The Bigfoot Field Researchers Organization (BFRO) maintains a database of Bigfoot (“Sasquatch”) sighting reports submitted by the public across the United States. This project uses the BFRO dataset to answer two basic questions: <strong>where</strong> are reports most concentrated, and <strong>when</strong> and in what <strong>type</strong> are reports made?</p>
 
 <h2 id="plot-1-top-20-us-states-by-number-of-bigfoot-reports">Plot 1: Top 20 US States by Number of Bigfoot Reports</h2>
 
-<div id="chart1"></div>
-
-<script>
-vegaEmbed('#chart1', '/assets/json/bfro_states.json').then(function(result){}).catch(console.error);
-</script>
+<vegachart schema-url="/assets/json/bfro_states.json" style="width: 100%"></vegachart>
 
 <p>This horizontal bar chart shows the twenty US states with the most BFRO reports filed. I used a <strong>nominal (N)</strong> encoding on the state axis (states are discrete categories with no inherent order) and a <strong>quantitative (Q)</strong> encoding on the horizontal axis for the report count. I sorted bars descending by count so the most-reported states sit at the top of the chart, which is easier to scan than alphabetical order. For color, I used a sequential green scheme tied to the same count field. Green feels natural for a “woodland cryptid” dataset and the sequential scale double-encodes the quantity — darker green bars draw the eye to the states with the most reports (Washington, California, Florida). On the analysis side, I grouped the dataset by <code class="language-plaintext highlighter-rouge">state</code> in pandas, counted each group, sorted descending, and took the top 20, which keeps the chart readable rather than cramming all 49 states in.</p>
 
 <h2 id="plot-2-reports-over-time-by-bfro-classification">Plot 2: Reports Over Time by BFRO Classification</h2>
 
-<div id="chart2"></div>
-
-<script>
-vegaEmbed('#chart2', '/assets/json/bfro_timeline.json').then(function(result){}).catch(console.error);
-</script>
+<vegachart schema-url="/assets/json/bfro_timeline.json" style="width: 100%"></vegachart>
 
 <p>The BFRO classifies each report as <strong>Class A</strong> (clear visual sighting), <strong>Class B</strong> (sounds, tracks, or other indirect evidence), or <strong>Class C</strong> (secondhand, e.g. a story from someone else). This line chart shows the yearly count of reports for each class from 1960 to 2018. On the x-axis, year is encoded as an <strong>ordinal (O)</strong> type so each year is its own tick — the data is discrete yearly counts, not a continuous time series. The y-axis is <strong>quantitative (Q)</strong> for the report count, and class is encoded with the categorical <code class="language-plaintext highlighter-rouge">category10</code> color scheme because the three classes are unordered categories; <code class="language-plaintext highlighter-rouge">category10</code> gives three clearly distinct hues without implying a ranking.</p>
 
 <p>For interactivity, I added a <strong>dropdown binding</strong> that lets the viewer pick which classification to focus on. The selected class is drawn with a thick line, while the other two classes fade to 25% opacity in the background. This goes beyond the built-in pan/zoom: it lets the viewer isolate one class at a time (so they can see, for example, that Class A sightings peaked around 2004 and have since declined) while still keeping the other classes visible for comparison. A simple filter would hide the context entirely; using opacity instead keeps the full picture on-screen.</p>
 
-<p>
-<a href="https://github.com/UIUC-iSchool-DataViz/is445_data/blob/main/bfro_reports_fall2022.csv" class="btn btn-outline-primary" target="_blank">The Data</a>
-<a href="https://github.com/tsomoyeh/tsomoyeh.github.io/blob/main/python_notebooks/Workbook.ipynb" class="btn btn-outline-primary" target="_blank">The Analysis</a>
-</p>
+<div class="left">
+<a class="m-1 btn btn-outline-primary btn-2 " href="https://github.com/UIUC-iSchool-DataViz/is445_data/blob/main/bfro_reports_fall2022.csv">
+  The Data
+</a>
+</div>
+
+<div class="right">
+<a class="m-1 btn btn-outline-primary btn-2 " href="https://github.com/tsomoyeh/tsomoyeh.github.io/blob/main/python_notebooks/Workbook.ipynb">
+  The Analysis
+</a>
+</div>
 
 </div>
   </main>
@@ -153,6 +146,17 @@ vegaEmbed('#chart2', '/assets/json/bfro_timeline.json').then(function(result){})
 
 </footer>
 
+
+<!-- Custom page specific js files -->
+  
+    <script src='/assets/js/vega.min.js' type="text/javascript"></script>
+  
+    <script src='/assets/js/vega-lite.min.js' type="text/javascript"></script>
+  
+    <script src='/assets/js/vega-embed.min.js' type="text/javascript"></script>
+  
+    <script src='/assets/js/justcharts.js' type="text/javascript"></script>
+  
 
 
 
